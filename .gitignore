@@ -24,3 +24,6 @@ x86/
 *.sqlite
 *.sqlite3
 
+# Local Logs
+
+*.log

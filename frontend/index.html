@@ -180,6 +180,11 @@
                     
                 </article>
             </section>
+            <hr>
+            <section id="projects">
+                <h2>Projects</h2>
+                <div id="project-list"></div>
+            </section>
         </main>
 
         <footer>
@@ -224,8 +229,27 @@
                 requestAnimationFrame(updateDate);
             }
 
+            async function loadProjects() {
+                const response = await fetch("http://localhost:5112/api/projects");
+                const projects = await response.json();
+
+                const projectList = document.getElementByID("project-list");
+
+                projectList.innerHTML = projects.map(project => `
+                    <article class="project-card">
+                        <h3>${project.Title}</h3>
+                        <p>${project.Description}</p>
+                        <p><strong>Tech:</strong> ${project.TechStack}</p>
+                        <a href="${project.GitHubUrl}">View Project</a>
+                    </article>
+                `).join("");
+            }
+
             requestAnimationFrame(updateDate);
             console.log("Loaded Resume Page.");
+
+            loadProjects();
+            console.log("Loaded Projects from Backend.")
         </script>
 
     </body>
