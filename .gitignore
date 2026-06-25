@@ -1,0 +1,26 @@
+# .NET Build Outputs
+
+**/bin/
+**/obj/
+
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+
+# Local Environment/Secrets
+
+*.env
+*.env.*
+*.secrets.json
+
+
+# Local Databases
+
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
